@@ -87,12 +87,14 @@ module tex_revolve(prof, name, ref_d, r_in, depth = tex_depth, min_wall = tex_mi
                   rr = r0 - (amp[k] > 0 ? amp[k] * tex_eval(name, t, z, ref_d) : 0))
               [rr * cos(t), rr * sin(t), z] ];
     N = nk * segs;
+    // Faces must wind CLOCKWISE seen from outside (OpenSCAD convention). Reversed, the solid is
+    // inside-out: CGAL silently repairs it, but previews and the Manifold backend do not.
     side = [ for (k = [0 : nk - 2]) for (j = [0 : segs - 1])
                let(a = k * segs + j, b = k * segs + (j + 1) % segs,
                    c = (k + 1) * segs + (j + 1) % segs, d = (k + 1) * segs + j)
-               each [[a, b, c], [a, c, d]] ];
-    bot = [ for (j = [0 : segs - 1]) [N, (j + 1) % segs, j] ];
-    top = [ for (j = [0 : segs - 1]) [N + 1, (nk - 1) * segs + j, (nk - 1) * segs + (j + 1) % segs] ];
+               each [[a, c, b], [a, d, c]] ];
+    bot = [ for (j = [0 : segs - 1]) [N, j, (j + 1) % segs] ];
+    top = [ for (j = [0 : segs - 1]) [N + 1, (nk - 1) * segs + (j + 1) % segs, (nk - 1) * segs + j] ];
     polyhedron(points = concat(pts, [[0, 0, prof[0][1]], [0, 0, prof[nk - 1][1]]]),
                faces  = concat(side, bot, top), convexity = 30);
 }
