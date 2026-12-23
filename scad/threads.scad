@@ -87,12 +87,14 @@ module thread_solid(d_major, pitch, length, h, crest, starts = 1, segs = $fn, zs
                   r = rmin + _profile(_pmod(z - lead * t / 360, pitch), pitch, h, crest))
               [r * cos(t), r * sin(t), z] ];
     N = (nz + 1) * segs;
+    // Faces must wind CLOCKWISE seen from outside (OpenSCAD convention). Reversed, the solid is
+    // inside-out: CGAL silently repairs it, but previews and the Manifold backend do not.
     side = [ for (k = [0 : nz - 1]) for (j = [0 : segs - 1])
                let(a = k * segs + j, b = k * segs + (j + 1) % segs,
                    c = (k + 1) * segs + (j + 1) % segs, d = (k + 1) * segs + j)
-               each [[a, b, c], [a, c, d]] ];
-    bot = [ for (j = [0 : segs - 1]) [N, (j + 1) % segs, j] ];
-    top = [ for (j = [0 : segs - 1]) [N + 1, nz * segs + j, nz * segs + (j + 1) % segs] ];
+               each [[a, c, b], [a, d, c]] ];
+    bot = [ for (j = [0 : segs - 1]) [N, j, (j + 1) % segs] ];
+    top = [ for (j = [0 : segs - 1]) [N + 1, nz * segs + (j + 1) % segs, nz * segs + j] ];
     polyhedron(points = concat(pts, [[0, 0, 0], [0, 0, length]]),
                faces  = concat(side, bot, top), convexity = 10);
 }
