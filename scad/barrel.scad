@@ -1,6 +1,6 @@
 // ============================================================
 //  Fountain Pen — BARREL (body)  v0.3  — optional texture
-//  Female M11 x 0.75 at the mouth takes the section; hollow for the converter.
+//  Female M11.5 x 0.75 at the mouth takes the section; hollow for the converter.
 //
 //  Orientation: z = 0 is the MOUTH (section end), z = barrel_len is the closed rear end.
 //  Print mouth-up so the internal thread's axis is vertical.
@@ -18,11 +18,11 @@ texture      = "none";  // [none, hammered, pebble, dunes]
 $fn          = 96;
 
 /* [Outer shape] */
-barrel_len   = 80.0;
+barrel_len   = 90.0;
 mouth_od     = seam_od; // OD at the section joint (shared with cap mouth, set in threads.scad)
-max_od       = 14.0;    // thickest point
+max_od       = 14.5;    // thickest point
 peak_z       = 22.0;    // where the thickest point sits, measured from the mouth
-end_od       = 10.0;    // OD at the rear end
+end_od       = 10.5;    // OD at the rear end
 rise_shape   = 0.6;     // mouth -> peak easing (<1 flares fast at the mouth = thicker wall over the thread)
 fall_shape   = 1.6;     // peak -> end easing exponent (>1 = stays fat longer, then tapers)
 end_fillet   = 1.5;     // rounding on the rear end
@@ -33,7 +33,7 @@ th_depth     = 5.5;     // female thread depth (section inserts joint_len = 5)
 mouth_chamfer= 0.25;    // chamfer at the thread entry
 
 /* [Ink cavity] */
-cav_d        = 8.2;     // converter is 7.5 mm at its widest -> 0.35 radial clearance
+cav_d        = 8.7;     // converter is 7.5 mm at its widest -> 0.6 radial clearance
 rear_wall    = 2.0;     // solid material at the closed end (at the floor's tip)
 floor_angle  = 120;     // included angle of the conical floor (180 = flat; 120 = shallow, loses little length)
 
@@ -137,4 +137,4 @@ echo(str("Converter fit: needs ", need_depth, " mm, have ", cav_flat, " mm  -> "
          cav_flat >= need_depth ? "OK" : str("SHORT by ", need_depth - cav_flat, " mm — lengthen barrel_len")));
 echo(str("Max conv_reach this barrel accepts: ",
          cav_flat - joint_len - conv_clear + nib_thread_from_section_base, " mm"));
-echo(str("Step at joint (section 11 → barrel mouth): ", (mouth_od - 11) / 2, " mm per side"));
+echo(str("Step at joint (section → barrel mouth): ", (mouth_od - joint_major) / 2, " mm per side"));

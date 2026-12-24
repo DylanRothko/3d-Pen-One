@@ -5,8 +5,8 @@
 // ============================================================
 
 // ---- Section <-> Barrel joint (single source of truth) ----
-joint_major   = 11.0;   // nominal major diameter (M11)
-joint_pitch   = 0.75;   // M11 x 0.75 fine
+joint_major   = 11.5;   // nominal major diameter (M11.5, custom size)
+joint_pitch   = 0.75;   // M11.5 x 0.75 fine
 joint_starts  = 1;      // 2 = quicker-engaging double start (change here, both parts follow)
 joint_len     = 5.0;    // section's threaded zone length (incl. relief)
 joint_relief  = 0.75;   // section's undercut at the top of the thread
@@ -15,8 +15,8 @@ joint_clr_f   = 0.05;   // radial clearance added to the female (barrel)
 
 // ---- Shared outer dimensions ----
 pen_section_len = 25.0;   // section overall length
-seam_od         = 13.4;   // barrel mouth OD = cap mouth OD (they meet flush).
-                          // 13.4 leaves ~0.7–0.8 mm of cap wall behind the bayonet slots.
+seam_od         = 13.9;   // barrel mouth OD = cap mouth OD (they meet flush).
+                          // 13.9 leaves ~0.7–0.8 mm of cap wall behind the bayonet slots.
 
 // ---- Cap bayonet (v2: lugs on the section at the base of the grip, J-slots in the cap mouth) ----
 // Section frame: z measured from the section's barrel end (barrel face at joint_len).
@@ -30,17 +30,17 @@ bay_turn      = 45;       // locking rotation, degrees
 bay_lug_w     = 1.2;      // lug width (circumferential)
 bay_lug_h     = 1.0;      // lug height (axial)
 bay_lug_z     = 7.5;      // lug centre on the section (2.5 mm above the barrel face)
-bay_lug_tip_r = 5.85;     // lug tip radius (stands 0.35 proud of the 11 mm grip)
-bay_slot_r    = 6.0;      // slot floor radius in the cap (0.15 radial clearance over the lug tip)
+bay_lug_tip_r = 6.1;      // lug tip radius (stands 0.35 proud of the 11.5 mm grip)
+bay_slot_r    = 6.25;     // slot floor radius in the cap (0.15 radial clearance over the lug tip)
 bay_clr_c     = 0.15;     // slot clearance per side, circumferential
 bay_clr_a     = 0.12;     // slot clearance per side, axial
 bay_ramp      = 0.30;     // how far the ramp pulls the cap toward the barrel
 bay_notch     = 0.15;     // how far the cap springs back into the detent pocket
 
-cap_bore      = 11.3;     // cap ID over the grip
+cap_bore      = 11.8;     // cap ID over the grip
 cap_seat_gap  = 0.85;     // section nib face -> cap O-ring seat, when locked (O-ring squeeze 15%)
 cap_mouth_gap = 0.20;     // cap mouth -> barrel face, when locked (reads as a seam line)
-oring_id      = 9.0;      // nitrile O-ring 9 x 1.0 (ID x cross-section)
+oring_id      = 9.5;      // nitrile O-ring 9.5 x 1.0 (ID x cross-section)
 oring_cs      = 1.0;
 
 // derived bayonet positions — lug-centre height in the CAP frame (lug bearing on the

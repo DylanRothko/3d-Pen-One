@@ -4,7 +4,7 @@
 //  section's grip: push on, twist 45° clockwise looking down at the top of the
 //  cap (same motion as closing a jar lid), click. Locking turns the same way
 //  the section tightens into the barrel, so capping never loosens the section.
-//  A 9 x 1.0 nitrile O-ring in the cap
+//  A 9.5 x 1.0 nitrile O-ring in the cap
 //  presses on the section's nib face: it's the detent spring AND the seal
 //  that keeps the nib from drying out.
 //
@@ -26,13 +26,14 @@ $fn          = 96;
 nib_len      = 22.75;   // nib + feed protrusion beyond the section
 nib_w        = 9.0;     // widest point
 nib_clr_tip  = 1.5;     // air past the nib tip
-nib_wide_len = 12.0;    // run the full-width cavity this far before tapering
-nib_tip_cav  = 5.0;     // cavity diameter at the far end
+cav_extra    = 10.0;    // extra cavity length beyond what the nib needs (added to the full-width run)
+nib_wide_len = 12.0 + cav_extra;    // run the full-width cavity this far before tapering
+nib_tip_cav  = 5.5;     // cavity diameter at the far end
 
 /* [Outer shape] */
-max_od       = 14.0;
+max_od       = 14.5;
 peak_z       = 13.0;    // thickest point, from the mouth (mirrors the barrel's flare)
-end_od       = 9.5;     // finial diameter before rounding
+end_od       = 10.0;    // finial diameter before rounding
 rise_shape   = 0.6;     // same easing as the barrel so the capped pen reads as one shape
 fall_shape   = 1.6;
 end_fillet   = 3.0;     // domed finial
@@ -50,9 +51,9 @@ sec_to_cap  = joint_len + cap_mouth_gap;                   // section z = cap z 
 seat_z      = pen_section_len + cap_seat_gap - sec_to_cap;  // O-ring seat face in the cap
 nib_face_z  = pen_section_len - sec_to_cap;                 // section nib face, locked
 tip_z       = nib_face_z + nib_len;
-cav_end     = tip_z + nib_clr_tip;
+cav_end     = tip_z + nib_clr_tip + cav_extra;
 cap_len     = cav_end + end_wall;
-nib_cav_d   = nib_w + 0.6;
+nib_cav_d   = nib_w + 1.1;
 
 // ---------- outer profile (same family as the barrel) ----------
 function ease_cos(t) = (1 - cos(180 * t)) / 2;
@@ -158,7 +159,7 @@ else
     cap(texture);
 
 // ---------- sanity numbers ----------
-echo(str("Cap length: ", cap_len, " mm   capped pen ≈ ", 80 + cap_mouth_gap + cap_len, " mm (80 mm barrel)"));
+echo(str("Cap length: ", cap_len, " mm   capped pen ≈ ", 90 + cap_mouth_gap + cap_len, " mm (90 mm barrel)"));
 echo(str("Bayonet: lip ", bay_lip, " mm below the slots; slots reach ", slot_top, " mm into the cap"));
 echo(str("Wall behind slots: ", r_outer(0.15) - bay_slot_r, " mm at the mouth, ",
          r_outer(slot_top) - bay_slot_r, " mm at the slot top"));

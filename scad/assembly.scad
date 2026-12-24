@@ -9,7 +9,7 @@ cutaway  = false;
 show_cap = true;
 texture  = "none";   // [none, hammered, pebble, dunes] — barrel + cap only; section stays smooth
 $fn = 64;
-barrel_len = 80;
+barrel_len = 90;
 
 module pen() {
     color("SteelBlue") translate([0, 0, barrel_len]) rotate([180, 0, 0]) barrel(texture);   // rotate, not mirror — mirror flips thread hand

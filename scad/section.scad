@@ -15,7 +15,7 @@ cutaway      = false;   // true = slice in half to inspect the bore
 $fn          = 96;
 
 /* [Section body] */
-section_od   = 11.0;
+section_od   = 11.5;
 section_len  = pen_section_len;   // set in threads.scad
 
 /* [Barrel thread — external, at base] (joint values live in threads.scad) */
@@ -28,7 +28,7 @@ bt_relief    = joint_relief;  // undercut so the barrel seats flat on a shoulder
 bt_chamfer   = 0.4;           // lead-in chamfer at the base
 
 /* [Nib unit thread — internal, directly below the bore stack] */
-nt_major     = 7.5;     // JoWo #6 housing: M7.5 x 0.5
+nt_major     = 7.5;     // JoWo #6 housing: M7.5 x 0.5 (fixed by the bought nib unit — do not scale with the bores)
 nt_pitch     = 0.5;
 nt_len       = 5.0;     // full engagement length (10 turns)
 nt_clr       = 0.10;    // radial clearance added to the (female) hole — tune after test print
@@ -36,16 +36,16 @@ tap_mode     = false;   // true = leave a plain tap-drill bore instead of printe
 tap_drill    = 7.0;     // M7.5x0.5 tap drill
 
 /* [Bore stack, measured from the NIB end] */
-b1_d = 9.0;   b1_depth = 0.5;    // front counterbore
-b2_d = 8.5;   b2_depth = 1.5;
-b3_d = 7.6;   b3_depth = 10.5;   // clearance bore for the nib unit nose
+b1_d = 9.5;   b1_depth = 0.5;    // front counterbore
+b2_d = 9.0;   b2_depth = 1.5;
+b3_d = 8.1;   b3_depth = 10.5;   // clearance bore for the nib unit nose
 // then nt_len of M7.5x0.5, then a smooth rear bore down to z = 0
 
 /* [Bayonet] */
 bayonet      = true;    // false = no cap lugs (e.g. for a different cap)
 
 /* [Rear bore — smooth, from nib thread to the barrel end] */
-rear_bore_d   = 8.0;    // clears the 7.5 mm converter (0.25 radial). Thinnest wall in the pen sits under the barrel thread
+rear_bore_d   = 8.5;    // clears the 7.5 mm converter (0.5 radial). Thinnest wall in the pen sits under the barrel thread
 rear_chamfer  = 0.3;    // entry chamfer at the barrel end
 
 // ---------- derived ----------

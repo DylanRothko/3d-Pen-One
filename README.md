@@ -10,7 +10,7 @@ A parametric fountain pen modelled in [OpenSCAD](https://openscad.org/). It has 
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Barrel | `scad/barrel.scad` | Body of the pen. Hollow for the converter, with a female M11 × 0.75 thread at the mouth. |
+| Barrel | `scad/barrel.scad` | Body of the pen. Hollow for the converter, with a female M11.5 × 0.75 thread at the mouth. |
 | Section | `scad/section.scad` | Grip. Holds the nib unit (M7.5 × 0.5 internal thread), screws into the barrel, and carries the three bayonet lugs for the cap. |
 | Cap | `scad/cap.scad` | Three J-slots in the mouth catch the section's lugs. An O-ring inside seals the nib and acts as the detent spring. |
 
@@ -20,14 +20,14 @@ Supporting files:
 - `scad/textures.scad` is the surface texture library.
 - `scad/assembly.scad` shows the assembled pen for preview only. It is not for printing.
 
-With the default 80 mm barrel, the capped pen is about 127 mm long and 14 mm at its widest.
+With the default 90 mm barrel, the capped pen is about 147 mm long and 14.5 mm at its widest.
 
 ## What you need
 
 - OpenSCAD 2021.01 or newer (the texture code uses function literals)
 - A JoWo #6 nib unit
 - A converter up to 7.5 mm in diameter
-- A 9 × 1.0 mm nitrile O-ring (ID × cross-section) for the cap
+- A 9.5 × 1.0 mm nitrile O-ring (ID × cross-section) for the cap
 
 ## Printing
 
@@ -74,7 +74,8 @@ Parameters you are most likely to change:
 | Parameter | File | Default | Purpose |
 | --- | --- | --- | --- |
 | `texture` | `barrel.scad`, `cap.scad` | `"none"` | Surface texture |
-| `barrel_len` | `barrel.scad` | 80 | Barrel length |
+| `barrel_len` | `barrel.scad` | 90 | Barrel length |
+| `cav_extra` | `cap.scad` | 10 | Extra cavity length in the cap beyond what the nib needs |
 | `conv_reach` | `barrel.scad` | 77 | Measured length of your converter behind the nib housing thread. The console reports whether it fits. |
 | `nt_clr` | `section.scad` | 0.10 | Radial clearance on the nib unit thread. Tune after a test print. |
 | `tap_mode` | `section.scad` | `false` | Leave a plain 7.0 mm bore to tap M7.5 × 0.5 by hand instead of printing the thread |
