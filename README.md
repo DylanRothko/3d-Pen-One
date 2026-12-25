@@ -1,10 +1,10 @@
 # 3D-Printable Fountain Pen
 
-A parametric fountain pen modelled in [OpenSCAD](https://openscad.org/). It has three printed parts (barrel, section, cap) and is built around a JoWo #6 nib unit and a converter. The cap locks with a push-and-twist bayonet, and the barrel and cap can be printed smooth or with one of three surface textures.
+A parametric fountain pen modelled in [OpenSCAD](https://openscad.org/). It has three printed parts (barrel, section, cap) and is built around a JoWo #6 nib unit and a converter. The cap locks with a push-and-twist bayonet, and the barrel and cap can be printed smooth or with one of four surface textures.
 
-![Hammered, pebble and dunes textures on the barrel and cap](skin_compare.png)
+![Hammered, pebble, dunes and bark textures on the barrel and cap](skin_compare.png)
 
-*Left to right: `hammered`, `pebble`, `dunes`.*
+*Left to right: `hammered`, `pebble`, `dunes`, `bark`.*
 
 ## Parts
 
@@ -55,7 +55,7 @@ openscad -o stl/cap_dunes.stl    -D 'texture="dunes"' scad/cap.scad
 openscad -o stl/section.stl      scad/section.scad
 ```
 
-`texture` accepts `none`, `hammered`, `pebble` or `dunes`.
+`texture` accepts `none`, `hammered`, `pebble`, `dunes` or `bark`.
 
 ## Assembly
 

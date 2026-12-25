@@ -37,6 +37,28 @@ function _voronoi(u, v, n, seed, jit = 0.85) =
         f2 = min([ for (d = ds) if (d > f1) d ]))
     [f1, f2];
 
+// Smooth value noise, 0..1. u wraps with period n, v runs along the axis.
+function _vnoise(u, v, n, seed) =
+    let(iu = floor(u), iv = floor(v), fu = _smooth(0, 1, u - iu), fv = _smooth(0, 1, v - iv),
+        a = _hash2(_wrap(iu, n), iv, seed)[0],     b = _hash2(_wrap(iu + 1, n), iv, seed)[0],
+        c = _hash2(_wrap(iu, n), iv + 1, seed)[0], d = _hash2(_wrap(iu + 1, n), iv + 1, seed)[0])
+    (a + (b - a) * fu) * (1 - fv) + (c + (d - c) * fu) * fv;
+
+// Voronoi with stretched cells (cw x cl mm). Returns [distance in mm to the nearest cell
+// border, random 0..1 for the cell]; true mm keep furrows equally wide in every direction.
+function _plates(u, v, n, seed, cw, cl, jit = 0.8) =
+    let(iu = floor(u), iv = floor(v),
+        s  = [ for (a = [-1 : 1]) for (b = [-1 : 1])
+                 let(h = _hash2(_wrap(iu + a, n), iv + b, seed))
+                 [a + (1 - jit) / 2 + jit * h[0] - (u - iu),
+                  b + (1 - jit) / 2 + jit * h[1] - (v - iv), h[0]] ],
+        q  = [ for (p = s) p[0] * p[0] + p[1] * p[1] ],
+        m  = min(q),
+        o  = [ for (i = [0 : len(s) - 1]) if (q[i] == m) s[i] ][0])
+    [ min([ for (i = [0 : len(s) - 1]) if (q[i] > m)
+              (q[i] - m) / 2 / norm([(s[i][0] - o[0]) / cw, (s[i][1] - o[1]) / cl]) ]),
+      o[2] ];
+
 // ---- patterns: f(theta_deg, z_mm, ref_d) -> 0..1 (1 = deepest carve) ----
 // ref_d sets cell size so cells are roughly square at the widest point.
 
@@ -57,10 +79,22 @@ function tex_dunes(t, z, ref_d) =
         warp = 55 * sin(3 * t + 360 * z / 41) + 35 * sin(5 * t - 360 * z / 23) + 20 * sin(2 * t + 360 * z / 13))
     pow(0.5 + 0.5 * sin(360 * z / w + warp), 1.4);
 
+// Bark: long, interlocking plates split by deep furrows that wander along the pen,
+// with fine grain on the plates — like oak or ash.
+function tex_bark(t, z, ref_d) =
+    let(n    = 12, cw = PI * ref_d / n, cl = 22,   // plates around; plate width and length (mm)
+        wob  = 0.9 * (_vnoise(t / 360 * 6, z / 7, 6, tex_seed + 3) - 0.5)
+             + 0.35 * (_vnoise(t / 360 * 18, z / 2.2, 18, tex_seed + 4) - 0.5),
+        c    = _plates(t / 360 * n + wob, z / cl + 0.12 * wob, n, tex_seed, cw, cl),
+        edge = 1 - _smooth(0.05, 1.0, c[0]),                                 // furrow, wall to floor (mm)
+        gr   = _vnoise(t / 360 * 48 + 2 * wob, z / 5, 48, tex_seed + 5))     // grain along the axis
+    min(1, max(edge, 0.12 + 0.18 * c[1] + 0.5 * _smooth(0.4, 0.8, gr)));
+
 function tex_eval(name, t, z, ref_d) =
     name == "hammered" ? tex_hammered(t, z, ref_d) :
     name == "pebble"   ? tex_pebble(t, z, ref_d) :
-    name == "dunes"    ? tex_dunes(t, z, ref_d) : 0;
+    name == "dunes"    ? tex_dunes(t, z, ref_d) :
+    name == "bark"     ? tex_bark(t, z, ref_d) : 0;
 
 // ---- displaced revolve ----
 // prof: list of [r, z, mask] with z strictly increasing; mask 0..1 scales the carve.

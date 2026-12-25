@@ -7,7 +7,7 @@ include <threads.scad>
 
 cutaway  = false;
 show_cap = true;
-texture  = "none";   // [none, hammered, pebble, dunes] — barrel + cap only; section stays smooth
+texture  = "none";   // [none, hammered, pebble, dunes, bark] — barrel + cap only; section stays smooth
 $fn = 64;
 barrel_len = 90;
 

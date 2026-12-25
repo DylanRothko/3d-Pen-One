@@ -14,7 +14,7 @@ include <textures.scad>
 cutaway      = false;
 
 /* [Surface] */
-texture      = "none";  // [none, hammered, pebble, dunes]
+texture      = "none";  // [none, hammered, pebble, dunes, bark]
 $fn          = 96;
 
 /* [Outer shape] */
