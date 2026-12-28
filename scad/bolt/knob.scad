@@ -1,6 +1,6 @@
 // ============================================================
 //  Bolt-action pen — BOLT KNOB
-//  Screws onto the top of the bolt. Lock with a drop of glue.
+//  Glued to the top of the bolt, which makes it a thumbscrew.
 //  Dimensions shared between parts live in common.scad.
 // ============================================================
 include <common.scad>

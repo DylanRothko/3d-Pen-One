@@ -14,7 +14,7 @@ $fn = 120;
 nib_len    = 22.75;   // nib + feed beyond the housing face
 hsg_bare   = 12.5;    // housing length ahead of its M7.5 x 0.5 thread
 hsg_r      = 4.5;     // widest bare housing radius
-conv_reach = 77;      // rear of housing thread -> rear of converter. Smaller = shorter pen.
+refill_reach = 40;    // rear of housing thread -> rear of refill. 40 = short international cartridge (37-39 mm), 77 = converter
 bolt_d     = 3.0;     // M3 x 12 steel set screw
 mag_d      = 2.0;     // 2 x 1 mm disc magnets
 mag_t      = 1.0;
@@ -27,7 +27,7 @@ gate_turn  = 36;      // sideways bolt movement into a gate, degrees
 /* [Radii] */
 bore_r   = 4.65;      // inside of grip and barrel
 car_r    = 4.55;      // carrier outside
-conv_r   = 3.85;      // carrier inside
+refill_r = 3.85;      // carrier inside (refills up to 7.5 mm)
 body_r   = 5.9;
 nose_r   = 6.4;       // slight lip that hides the door
 tail_r   = 5.3;       // tail thread, female major radius
@@ -57,7 +57,7 @@ tab_end   = 18.5;     // glued anchor tab ends here
 travel   = tip_in + show_full;
 s_short  = tip_in + show_short;
 car_in   = tip_in + nib_len + hsg_bare;       // carrier front face, stowed
-plug_off = 5 + conv_reach + 0.8;              // bolt plug, measured along the carrier
+plug_off = 5 + refill_reach + 0.8;              // bolt plug, measured along the carrier
 plug_len = 8;
 bolt_off = plug_off + plug_len / 2;
 car_len  = plug_off + plug_len;

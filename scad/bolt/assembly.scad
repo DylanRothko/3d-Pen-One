@@ -26,7 +26,7 @@ module nib_unit() {      // conservative envelope; tip at z = 0
     cylinder(r1 = 0.6, r2 = 4.5, h = 13); translate([0, 0, 13]) cylinder(r = 4.5, h = nib_len - 13);
     translate([0, 0, nib_len]) cylinder(r = hsg_r, h = 2);
     translate([0, 0, nib_len + 2]) cylinder(r = 3.7, h = hsg_bare - 2.1);
-    translate([0, 0, nib_len + hsg_bare + 5.1]) cylinder(r = 3.75, h = conv_reach);
+    translate([0, 0, nib_len + hsg_bare + 5.1]) cylinder(r = 3.75, h = refill_reach);
 }
 module bolt() rotate([-90, 0, 0]) translate([0, 0, -2]) cylinder(d = bolt_d, h = 12, $fn = 32);
 module magnets() for (g = [0, s_short, travel]) rotate(90 + mag_a) translate([4.89, 0, bolt_in - g]) rotate([0, 90, 0]) cylinder(d = mag_d, h = mag_t, $fn = 40);
