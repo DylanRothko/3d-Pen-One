@@ -1,6 +1,6 @@
 # Retractable fountain pen (v0.1 concept)
 
-Source: `scad/retractable.scad`. Independent of the capped pen, apart from the shared thread library.
+Source: `scad/retractable/`. Independent of the capped pen, apart from the shared thread library.
 
 ![Outside and cutaway views: closed, door open, writing](retractable_views.png)
 
@@ -24,7 +24,24 @@ About 146 mm long closed, 15 mm at the grip, 18.8 mm at the rear barrel. About 1
 
 ## Printed parts
 
-Set `part` in the Customizer: `front`, `door`, `carrier`, `sleeve`, `tail`. Use `assembly` with `twist` and `cutaway` to see it move.
+One file per part in `scad/retractable/`. Each opens in its print orientation, so render (F6) and export.
+
+| File | Part | Orientation | Supports |
+| --- | --- | --- | --- |
+| `front.scad` | Nose, grip, spine, bearing socket | Nose down | Inside the nose |
+| `door.scad` | Nose door | Lever up | Under the arch |
+| `carrier.scad` | Holds the nib unit and converter | Nib end down | None expected |
+| `sleeve.scad` | Rear barrel with the cam tracks | Tail end down | None expected |
+| `tail.scad` | Tail cap | Thread end down | Under the shoulder |
+| `gasket.scad` | Door seal, only if printing it in TPU | Arch up | Under the arch |
+
+`assembly.scad` is the preview: use `twist` and `cutaway` to see it move. `common.scad` holds the shared dimensions; keep it (and `scad/threads.scad`) in place, because every part needs it. Export everything from the command line with:
+
+```sh
+for p in front door carrier sleeve tail gasket; do
+  openscad -o stl/retractable_$p.stl scad/retractable/$p.scad
+done
+```
 
 ## Bought parts
 
@@ -33,7 +50,7 @@ Set `part` in the Customizer: `front`, `door`, `carrier`, `sleeve`, `tail`. Use 
 - about 20 × 2 mm steel balls (barrel bearing)
 - 1 mm music wire (pushrod and door hinge pin)
 - 14 × 1 mm O-ring (sleeve neck) and 16 × 1 mm O-ring (tail cap)
-- 0.5 mm silicone sheet, or a TPU print of `part="_gasket"`, for the door seal
+- 0.5 mm silicone sheet, or a TPU print of `gasket.scad`, for the door seal
 
 ## Assembly
 
